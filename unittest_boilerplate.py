@@ -100,7 +100,7 @@ import subprocess
 import sys
 from difflib import unified_diff
 import unittest
-
+import re
 
 path = "code"
 file = "{fname}.py"
@@ -160,12 +160,6 @@ def has_ifelse(file):
  
 failed = False
 
-result = unittest.main()
-if not result.wasSuccessful():
-  failed = True
-  print("<h2>Test did not pass</h2>")
-  print(result)
-
 
 if not has_ifelse(student_code):
   print("<h2>Test did not pass</h2>")
@@ -178,7 +172,12 @@ if not no_break_continue(student_code):
   failed = True
 
 if not failed:
-  print("<h2>Test passed!</h2>")
+  # for some reason, entire program exits after tests
+  result = unittest.main()
+  if not result.wasSuccessful():
+    failed = True
+    print("<h2>Test did not pass</h2>")
+    print(result)
   sys.exit(0)
 else:
   sys.exit(1)
